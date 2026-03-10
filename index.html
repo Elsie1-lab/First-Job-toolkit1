@@ -8,7 +8,7 @@
 <style>
 
 body{
-font-family:Segoe UI, Arial;
+font-family:Arial, sans-serif;
 margin:0;
 background:#fdfdfd;
 color:#333;
@@ -22,7 +22,7 @@ padding:40px;
 text-align:center;
 }
 
-/* NAV */
+/* NAVIGATION */
 
 nav{
 display:flex;
@@ -34,7 +34,7 @@ background:#a0e8af;
 nav button{
 border:none;
 background:none;
-padding:15px 25px;
+padding:14px 22px;
 margin:5px;
 font-weight:bold;
 cursor:pointer;
@@ -63,7 +63,7 @@ section.active{
 display:block;
 }
 
-/* CARDS */
+/* CARD STYLE */
 
 .card{
 background:#fff7e6;
@@ -81,6 +81,8 @@ margin-top:10px;
 border-radius:6px;
 border:1px solid #ccc;
 }
+
+/* BUTTON */
 
 button.action{
 margin-top:10px;
@@ -125,7 +127,7 @@ box-shadow:none;
 position:relative;
 }
 
-/* TYPING */
+/* TYPING TEXT */
 
 #typed-text{
 border-right:2px solid white;
@@ -166,53 +168,46 @@ display:none;
 <body>
 
 <header>
-<h1>First Job Toolkit</h1>
-<p>A toolkit helping youth succeed in their first work experience</p>
+<h1>🎯 First Job Toolkit</h1>
+<p>A platform helping youth navigate their first job experience</p>
 </header>
 
 <nav>
-
-<button class="active" onclick="openTab('cover',this)">Cover</button>
-<button onclick="openTab('portfolio',this)">Portfolio</button>
-<button onclick="openTab('mentor',this)">Mentor</button>
-<button onclick="openTab('cv',this)">CV Builder</button>
-<button onclick="openTab('navigator',this)">Work Navigator</button>
-
+<button class="active" onclick="openTab('cover',this)">🏠 Cover</button>
+<button onclick="openTab('portfolio',this)">📁 Portfolio</button>
+<button onclick="openTab('mentor',this)">💬 Mentor</button>
+<button onclick="openTab('cv',this)">📝 CV Builder</button>
+<button onclick="openTab('navigator',this)">🧭 Work Navigator</button>
 </nav>
 
 <!-- COVER -->
 
 <section id="cover" class="active">
-
 <div class="card">
-
 <h2>Welcome</h2>
-
 <p id="typed-text"></p>
 
 <ul>
-<li>Build your portfolio</li>
-<li>Track real work projects</li>
-<li>Ask mentors for support</li>
+<li>Build your professional portfolio</li>
+<li>Track work experience</li>
+<li>Ask mentors for guidance</li>
 <li>Generate your CV automatically</li>
-<li>Learn how to navigate the workplace</li>
+<li>Learn how to succeed in your workplace</li>
 </ul>
 
 </div>
-
 </section>
 
 <!-- PORTFOLIO -->
 
 <section id="portfolio">
-
 <div class="card">
 
-<h2>Portfolio Builder</h2>
+<h2>📁 Portfolio Builder</h2>
 
 <input id="projectName" placeholder="Project Name">
 
-<textarea id="projectDesc" placeholder="Describe your work"></textarea>
+<textarea id="projectDesc" placeholder="Describe the project"></textarea>
 
 <input id="projectSkills" placeholder="Skills used">
 
@@ -221,18 +216,16 @@ display:none;
 <div id="portfolioList"></div>
 
 </div>
-
 </section>
 
 <!-- MENTOR -->
 
 <section id="mentor">
-
 <div class="card">
 
-<h2>Mentor Space</h2>
+<h2>💬 Mentor Space</h2>
 
-<input id="mentorName" placeholder="Your Name">
+<input id="mentorName" placeholder="Your name">
 
 <textarea id="mentorQuestion" placeholder="Ask a question"></textarea>
 
@@ -241,65 +234,50 @@ display:none;
 <div id="mentorFeed"></div>
 
 </div>
-
 </section>
 
 <!-- CV -->
 
 <section id="cv">
-
 <div class="card">
 
-<h2>CV Generator</h2>
+<h2>📝 CV Generator</h2>
 
 <input id="name" placeholder="Full Name">
-
 <input id="email" placeholder="Email">
-
 <input id="phone" placeholder="Phone">
 
-<textarea id="about" placeholder="Short summary"></textarea>
+<textarea id="about" placeholder="Professional summary"></textarea>
 
 <textarea id="feedback" placeholder="Supervisor feedback"></textarea>
 
 <input id="badges" placeholder="Skill badges">
 
 <button class="action" onclick="generateCV()">Generate CV</button>
-
-<button class="action" onclick="window.print()">Download CV</button>
+<button class="action" onclick="window.print()">Download / Print CV</button>
 
 <div id="cvOutput"></div>
 
 </div>
-
 </section>
 
 <!-- NAVIGATOR -->
 
 <section id="navigator">
-
 <div class="card">
 
-<h2>Workplace Navigator</h2>
+<h2>🧭 Workplace Navigator</h2>
 
 <ul>
-
-<li>Be punctual and reliable</li>
-
-<li>Communicate clearly with supervisors</li>
-
+<li>Arrive on time and communicate clearly</li>
+<li>Break large tasks into smaller steps</li>
 <li>Ask questions when unsure</li>
-
-<li>Break big tasks into smaller steps</li>
-
+<li>Track your progress daily</li>
 <li>Accept feedback and improve</li>
-
-<li>Respect colleagues and workplace culture</li>
-
+<li>Maintain professionalism and respect</li>
 </ul>
 
 </div>
-
 </section>
 
 <!-- POPUP -->
@@ -309,7 +287,6 @@ display:none;
 <div class="modal-box">
 
 <h3 id="popupTitle"></h3>
-
 <p id="popupText"></p>
 
 <button onclick="closePopup()">Close</button>
@@ -320,60 +297,63 @@ display:none;
 
 <script>
 
+/* TAB SWITCH */
+
 function openTab(id,btn){
 
 document.querySelectorAll("section").forEach(s=>s.classList.remove("active"))
-
 document.getElementById(id).classList.add("active")
 
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"))
-
 btn.classList.add("active")
 
 }
+
+/* PROJECT STORAGE */
 
 let projects=[]
 
 function addProject(){
 
 let name=document.getElementById("projectName").value
-
 let desc=document.getElementById("projectDesc").value
-
 let skills=document.getElementById("projectSkills").value
 
-if(!name||!desc)return alert("Add project info")
+if(!name || !desc){
+alert("Please add project information")
+return
+}
 
 projects.push({name,desc,skills})
 
 let div=document.createElement("div")
 
-div.innerHTML="<b>"+name+"</b> <button onclick=\"openPopup('"+name+"','"+desc+" Skills:"+skills+"')\">view</button>"
+div.innerHTML="<b>"+name+"</b> <button onclick=\"openPopup('"+name+"','"+desc+" | Skills: "+skills+"')\">View</button>"
 
 document.getElementById("portfolioList").appendChild(div)
 
 }
 
+/* MENTOR */
+
 function postQuestion(){
 
 let name=document.getElementById("mentorName").value
-
 let q=document.getElementById("mentorQuestion").value
 
 let div=document.createElement("div")
-
 div.innerHTML="<b>"+name+"</b>: "+q
 
 document.getElementById("mentorFeed").appendChild(div)
 
 }
 
-function openPopup(t,x){
+/* POPUP */
 
-document.getElementById("popupTitle").innerText=t
+function openPopup(title,text){
 
-document.getElementById("popupText").innerText=x
-
+document.getElementById("popupTitle").innerText=title
+document.getElementById("popupText").innerText=text
 document.getElementById("popup").style.display="block"
 
 }
@@ -384,60 +364,44 @@ document.getElementById("popup").style.display="none"
 
 }
 
+/* CV GENERATOR */
+
 function generateCV(){
 
 let name=document.getElementById("name").value
-
 let email=document.getElementById("email").value
-
 let phone=document.getElementById("phone").value
-
 let about=document.getElementById("about").value
-
 let feedback=document.getElementById("feedback").value
-
 let badges=document.getElementById("badges").value
 
 let cv="<h2>"+name+"</h2>"
-
 cv+="<p>"+email+" | "+phone+"</p>"
-
 cv+="<h3>Summary</h3>"+about
-
 cv+="<h3>Supervisor Feedback</h3>"+feedback
-
 cv+="<h3>Skills</h3>"+badges
-
 cv+="<h3>Projects</h3>"
 
 projects.forEach(p=>{
-
 cv+="<p><b>"+p.name+"</b><br>"+p.desc+"<br>"+p.skills+"</p>"
-
 })
 
 document.getElementById("cvOutput").innerHTML=cv
-
 document.getElementById("cvOutput").style.display="block"
 
 }
 
-let text="Helping youth navigate their first job with confidence."
+/* TYPING EFFECT */
 
+let text="Helping youth navigate their first job with confidence."
 let i=0
 
 function type(){
-
 if(i<text.length){
-
 document.getElementById("typed-text").innerHTML+=text.charAt(i)
-
 i++
-
 setTimeout(type,60)
-
 }
-
 }
 
 type()
